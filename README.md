@@ -1,53 +1,144 @@
-# Draw a counter, quote a counter
+# Counter Quote – Countertop Quotation Application
 
-Build a tool a countertop shop could use to **draw a counter and see its price**.
+A full-stack web application that allows countertop businesses to create countertop layouts, configure materials and additional features, and calculate estimated quotation prices.
 
-**We're not expecting a finished product. Please don't spend more than a few hours on this.** We want to see your reasoning, research, attention to detail and UI/UX skills. A few things done well beat everything done roughly.
+The application provides an interactive way to create countertop jobs and manage quotation details.
 
-**At a minimum:**
-- Draw a rectangle, an L and a U
-- Include things that affect the price, such as material, edges, corners and sinks
-- Show a price, based on what you learn about how shops charge
+## Features
 
-**Optional, if you want to go further:**
-- Angles (including legs that don't meet at 90°) and bumpouts
-- Freehand shapes, or shapes with more than three legs
+### Countertop Design
+- Create rectangular countertop layouts.
+- Design L-shaped countertops.
+- Design U-shaped countertops.
+- Visualize countertop geometry through an interactive preview.
 
-How it looks, how it works and what else you add are your choice. The starter app saves jobs; change anything in it.
+### Quotation Management
+- Configure countertop dimensions and geometry.
+- Account for material and additional pricing factors.
+- Calculate estimated countertop quotations.
+- View quotation breakdowns.
 
-**Use any AI tools you like.** We know AI can build a version of this by itself. We're interested in what you bring: what you looked into, what you decided and what you noticed. If we move forward, we'll ask you to walk us through it.
+### Job Management
+- Create and save countertop jobs.
+- View existing jobs.
+- Retrieve individual job details.
 
-## Run it
+## Technology Stack
 
-**With Docker:**
+| Layer | Technologies |
+|---|---|
+| Backend | ASP.NET Core 8, C# |
+| Frontend | React, TypeScript, Vite |
+| Database | SQLite, Entity Framework Core |
+| API | REST API |
+| Testing | xUnit |
+| Containerization | Docker, Docker Compose |
 
+## Application Screenshots
+
+### L-Shaped Countertop
+![L-shaped countertop quotation](screenshots/l-shape-quotation.png)
+
+### Rectangular Countertop
+![Rectangular countertop quotation](screenshots/rectangle-quotation.png)
+
+### U-Shaped Countertop
+![U-shaped countertop quotation](screenshots/u-shape-quotation.png)
+
+## Project Structure
+
+```text
+counter-quote/
+├── backend/
+│   ├── CounterQuote.Api/
+│   │   ├── Controllers/
+│   │   ├── Data/
+│   │   ├── DTOs/
+│   │   ├── Migrations/
+│   │   ├── Models/
+│   │   └── Services/
+│   └── CounterQuote.Api.Tests/
+├── frontend/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       └── api.ts
+├── data/
+├── screenshots/
+├── docker-compose.yml
+├── DEVELOPMENT.md
+└── README.md
 ```
+
+## Getting Started
+
+### Prerequisites
+
+- .NET SDK 8 or newer
+- Node.js 20.19+ or 22.12+
+- npm
+- Docker (optional)
+
+### Option 1: Run using Docker
+
+From the project root:
+
+```bash
 docker compose up --build
 ```
 
-**Without Docker** (.NET SDK 8 or newer, Node 20.19+ or 22.12+), in two terminals, both from the project folder:
+### Option 2: Run without Docker
 
-```
+**Start the backend:**
+
+```bash
 cd backend/CounterQuote.Api
 dotnet run
 ```
 
-```
+**Start the frontend in another terminal:**
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. Use one way or the other, not both at once.
+Open the application:
 
-On Windows, if you see "An Application Control policy has blocked this file", use Docker.
+http://localhost:5173
 
-Stuck on setup, or have a question? Reply to our email and we'll answer within a day.
+## Running Tests
 
-## Changing what gets saved
+From the project root:
 
-Jobs save to a SQLite database that is created on first run, so there's nothing to install. It only stores the basics of a job. Add whatever your design needs; `DEVELOPMENT.md` has the steps.
+```bash
+dotnet test backend/CounterQuote.sln
+```
 
-## When you're done
+## Backend Architecture
 
-Fill in `ANSWERS.md`, zip your project without `node_modules`, `bin` and `obj`, and make sure it runs from a fresh unzip. Upload it to the link in our email by the date there. Please don't attach it; mail filters block it.
+The backend follows a separation of responsibilities:
+
+- **Controllers:** Handle HTTP requests and API responses.
+- **Services:** Contain quotation calculation and geometry-related business logic.
+- **Data:** Manages database access through Entity Framework Core.
+- **Models:** Represent application entities.
+- **DTOs:** Define API request data structures.
+
+## Future Improvements
+
+- Support for angled countertop layouts.
+- Custom countertop shapes and bumpouts.
+- More configurable material pricing.
+- Detailed quotation exports.
+- Improved validation and pricing configuration.
+
+## Author
+
+**Deepa Kunder**
+
+Full-Stack .NET Developer
+
+GitHub: https://github.com/DeepaDarkWeb
+
